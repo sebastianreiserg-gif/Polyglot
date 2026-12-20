@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch im Fachwerk</title>
+<meta name="claude:search" content="A personal German learning app for the A1 level, with lessons in three blocks, tap-to-speak words with IPA and respelled pronunciation, sing-along highlighting, speaking practice with speech recognition, grammar lessons that explain why each rule works, a sound drill, a group test, and a can-do profile. Regional tags for German, Austrian, and Swiss usage, and looks for Germany (half-timbered), Austria (red-white-red), and Switzerland (alpine modern). Other names: German course, Deutsch lernen, A1 German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plaster:#f4ecd8;
+  --plaster-2:#ebe0c4;
+  --timber:#4a2f1d;
+  --timber-2:#7a5230;
+  --blue:#0b4f9c;
+  --clay:#8b3a2b;
+  --ink:#2a1d12;
+  --muted:#6b5a45;
+  --ok:#2f6b3a;
+  --display:"UnifrakturMaguntia","Old English Text MT",serif;
+  --body:"Cormorant Garamond",Garamond,Georgia,serif;
+  --phon:"Noto Sans","Segoe UI",Arial,sans-serif;
+  --stripe:repeating-linear-gradient(90deg,var(--blue) 0 16px,#fff 16px 32px);
+  --bg-img:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23f4ecd8'/><path d='M0 0 L160 160 M160 0 L0 160' stroke='%23e3d6b5' stroke-width='5'/><path d='M0 0 H160 M0 0 V160' stroke='%23d6c49c' stroke-width='4'/></svg>");
+}
+/* Austria: Vienna cafe and Secession. Red-white-red bar, Playfair display, gold diamonds. */
+[data-region="at"]{
+  --plaster:#f6f0e4;
+  --plaster-2:#ece2cc;
+  --timber:#7d1a2b;
+  --timber-2:#b3262e;
+  --blue:#c8102e;
+  --clay:#b3262e;
+  --display:"Playfair Display",Georgia,serif;
+  --body:"Cormorant Garamond",Garamond,Georgia,serif;
+  --stripe:linear-gradient(90deg,#c8102e 0 33.3%,#fff 33.3% 66.6%,#c8102e 66.6% 100%);
+  --bg-img:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect width='48' height='48' fill='%23f6f0e4'/><path d='M24 4 L44 24 L24 44 L4 24 Z' fill='none' stroke='%23d9bd72' stroke-width='2'/></svg>");
+}
+/* Switzerland: alpine modern. Swiss red, slate, clean sans, white cross. */
+[data-region="ch"]{
+  --plaster:#f5f5f0;
+  --plaster-2:#ffffff;
+  --timber:#2f3a40;
+  --timber-2:#5b6b74;
+  --blue:#d52b1e;
+  --clay:#d52b1e;
+  --display:"Source Sans 3",Arial,sans-serif;
+  --body:"Source Sans 3",Arial,sans-serif;
+  --stripe:#d52b1e;
+  --bg-img:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='%23f5f5f0'/><path d='M0 20 H40 M20 0 V40' stroke='%23e2e2da' stroke-width='1'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background-color:var(--plaster);
+  background-image:var(--bg-img);
+  color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.5;
+}
+header{background:var(--timber);color:var(--plaster);padding:16px 16px 14px;border-bottom:6px solid var(--timber-2);position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:6px;background:var(--stripe)}
+h1{font-family:var(--display);font-weight:400;font-size:44px;margin:0;line-height:1.1;text-wrap:balance}
+[data-region="ch"] h1{font-weight:700;font-size:40px}
+[data-region="ch"] h1::before{content:"";display:inline-block;width:24px;height:24px;margin-right:12px;vertical-align:3px;background:linear-gradient(#fff,#fff) center/4px 15px no-repeat,linear-gradient(#fff,#fff) center/15px 4px no-repeat,#d52b1e}
+.sub{font-style:italic;opacity:.88;margin:2px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.regions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:26px 16px 120px}
+.card{background:var(--plaster-2);border:3px solid var(--timber);box-shadow:6px 6px 0 var(--timber-2);padding:18px 18px 14px;margin-bottom:24px}
+.card h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 8px;color:var(--timber);text-wrap:balance}
+[data-region="ch"] .card h2{font-weight:700}
+.card h3{font-size:21px;margin:18px 0 6px;color:var(--timber);font-weight:700}
+.btn{font-family:var(--body);font-weight:700;font-size:17px;background:var(--clay);color:#fff;border:2px solid var(--timber);padding:7px 14px;cursor:pointer;border-radius:2px}
+.btn.alt{background:var(--blue)}
+.btn.ghost{background:transparent;color:var(--timber)}
+.btn[aria-current="page"]{background:var(--plaster);color:var(--timber)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.w:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{cursor:pointer;border-bottom:1px dotted var(--blue);border-radius:2px;transition:background .15s}
+.w:hover{background:rgba(11,79,156,.12)}
+.w.on{background:var(--blue);color:#fff;border-bottom-color:transparent}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;padding:0 7px;border:1.5px solid var(--timber);margin-left:6px;vertical-align:2px;background:#fff;color:#111}
+.tag.DE{color:#111;border-color:#111}
+.tag.AT{color:#b3262e;border-color:#b3262e}
+.tag.CH{background:#b3262e;color:#fff;border-color:#b3262e}
+.tag.Std{background:transparent;color:var(--muted);border-color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.lesson-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--timber-2)}
+.status{font-size:15px;font-weight:700;color:var(--muted);margin-left:6px}
+.status.done{color:var(--ok)}
+.locked{opacity:.6}
+table{width:100%;border-collapse:collapse}
+.vocab td{padding:7px 8px;border-bottom:1px solid rgba(74,47,29,.25);vertical-align:middle}
+.ipa{display:block;font-family:var(--phon);font-size:14px;color:var(--muted);margin-top:2px}
+.ipa.big{font-size:20px;color:var(--ink)}
+.opt{margin-bottom:12px}
+.opt label{display:block;padding:3px 0}
+input[type=text]{font-family:var(--body);font-size:18px;padding:6px 8px;border:2px solid var(--timber);background:#fffdf6;width:100%;max-width:300px}
+select{font-family:var(--body);font-size:17px;padding:5px 8px;border:2px solid var(--timber);background:#fffdf6;max-width:100%}
+textarea{width:100%;min-height:110px;font-family:monospace;font-size:14px;background:#fffdf6;border:2px solid var(--timber);padding:8px;margin-top:6px}
+.score{font-family:var(--display);font-size:26px;color:var(--timber)}
+.note{font-size:15px;color:var(--muted);font-style:italic}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{margin:8px 0}
+.sound{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--timber-2)}
+.sound .glyph{font-family:var(--display);font-size:34px;color:var(--timber);min-width:90px}
+.sound .how{flex:1 1 260px;margin:0}
+.gram{border-top:1px dashed var(--timber-2);padding-top:14px;margin-top:14px}
+.gram:first-child{border-top:none;margin-top:0;padding-top:0}
+.why{background:rgba(74,47,29,.07);border-left:4px solid var(--blue);padding:8px 12px;margin:8px 0}
+.why b{color:var(--timber)}
+.ex{margin:4px 0}
+.ex .en{color:var(--muted);font-size:16px}
+.phrase{padding:8px 0;border-bottom:1px dashed var(--timber-2)}
+.phrase .tools{font-size:15px;margin-top:4px}
+#msg{min-height:1.4em;margin:0 0 10px;color:var(--clay);font-weight:700}
+#pop[hidden]{display:none}
+.pop{position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;background:var(--plaster-2);border-top:6px solid var(--timber);box-shadow:0 -6px 18px rgba(0,0,0,.25);padding:14px 18px 20px;z-index:20}
+.pop h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0 0 4px;color:var(--timber)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-region="de">
+<header>
+  <h1>Deutsch im Fachwerk</h1>
+  <p class="sub">German, built one timber at a time.</p>
+  <nav id="nav">
+    <button class="btn" data-act="nav" data-view="path">Learning path</button>
+    <button class="btn" data-act="nav" data-view="lesson">Lessons</button>
+    <button class="btn" data-act="nav" data-view="grammar">Grammar</button>
+    <button class="btn" data-act="nav" data-view="sounds">Sounds</button>
+    <button class="btn" data-act="nav" data-view="test">Group test</button>
+    <button class="btn" data-act="nav" data-view="alphabet">Alphabet &amp; rhymes</button>
+    <button class="btn" data-act="nav" data-view="profile">Profile</button>
+  </nav>
+  <div class="regions" role="group" aria-label="Regional look">
+    <span>Look:</span>
+    <button class="btn ghost" data-act="region" data-r="de">Germany</button>
+    <button class="btn ghost" data-act="region" data-r="at">Austria</button>
+    <button class="btn ghost" data-act="region" data-r="ch">Switzerland</button>
+  </div>
+</header>
+<main>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div id="app"></div>
+</main>
+<div id="pop" class="pop" role="dialog" aria-label="Word pronunciation" hidden></div>
+<script>
+const KEY = 'fachwerk-progress-v1';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const norm = s => s.trim().toLowerCase().replace(/ß/g, 'ss');
+const TAG = t => `<span class="tag ${t}">${t}</span>`;
+// Wrap every German word in a tappable span. Tapping it speaks the word and shows its pronunciation.
+const W = s => String(s).split(/([\p{L}]+(?:[’'-][\p{L}]+)*)/u).map((t, i) => i % 2
+  ? `<span class="w" role="button" tabindex="0" data-act="pop" data-text="${esc(t)}">${esc(t)}</span>`
+  : esc(t)).join('');
+
+function load() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return { done: o.done || {}, tests: o.tests || {}, self: o.self || {}, speak: o.speak || {}, region: o.region || 'de', voice: o.voice || '', rate: o.rate || 0.95 };
+  } catch (e) { return { done: {}, tests: {}, self: {}, speak: {}, region: 'de', voice: '', rate: 0.95 }; }
+}
+let P = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { toast('Progress could not be saved in this browser.'); } }
+function toast(t) { $('#msg').textContent = t; }
+
+const LEVELS = [
+  {id:'A1', name:'Beginner', status:'In progress: lessons 1 to 3 written', open:true},
+  {id:'A2', name:'Elementary', status:'Planned', open:false},
+  {id:'B1', name:'Intermediate', status:'Planned', open:false},
+  {id:'B2', name:'Upper intermediate', status:'Planned', open:false},
+  {id:'C1', name:'Advanced', status:'Planned', open:false},
+  {id:'C2', name:'Proficient', status:'Planned', open:false}
+];
+
+// The three A1 blocks. Each block gets a group test once its lessons are written.
+const BLOCKS = [
+  {n:1, label:'Lessons 1 to 6', from:1, to:6, test:'Group test 1 covers lessons 1 to 3 for now'},
+  {n:2, label:'Lessons 7 to 12', from:7, to:12, test:'Block test not written yet'},
+  {n:3, label:'Lessons 13 to 18', from:13, to:18, test:'Block test not written yet'}
+];
+
+// Vocabulary rows: [German, English, tag, IPA, respelling]
+const LESSONS = [
+  {n:1, title:'Hallo, ich bin …', seqs:['Sich Kennenlernen','Am Arbeitsplatz','Hallo, wie geht’s?'],
+   vocab:[
+     ['Hallo','hello','DE','ˈhalo','HAH-loh'],
+     ['Grüezi','hello (formal)','CH','ˈɡʁyətsi','GROO-ay-tsee'],
+     ['Servus','hi / bye','AT','ˈzɛʁvʊs','ZAIR-voos'],
+     ['Guten Tag','good day','Std','ˈɡuːtn̩ taːk','GOO-ten tahk'],
+     ['Auf Wiedersehen','goodbye','Std','aʊ̯f ˈviːdɐˌzeːən','owf VEE-der-zay-en'],
+     ['Pfiat di','bye (informal)','AT','ˈpfiːat diː','PFEE-aht dee'],
+     ['heißen','to be called','Std','ˈhaɪ̯sn̩','HYE-sen'],
+     ['woher','where from','Std','voˈheːɐ̯','voh-HAIR'],
+     ['kommen','to come','Std','ˈkɔmən','KOM-en'],
+     ['sprechen','to speak','Std','ˈʃpʁɛçn̩','SHPREH-khen']
+   ],
+   phrases:[['Ich heiße …','My name is …'],['Woher kommst du?','Where are you from?'],['Ich komme aus …','I come from …'],['Ich spreche Deutsch.','I speak German.'],['Welche Sprachen sprichst du?','Which languages do you speak?']]},
+  {n:2, title:'Menschen in Deutschland', seqs:['Personen und ihr Beruf','Was ist um mich herum?','Wie heißt das auf Deutsch?'],
+   vocab:[
+     ['Beruf','occupation','Std','bəˈʁuːf','beh-ROOF'],
+     ['Student / Studentin','student','Std','ʃtuˈdɛnt / ʃtuˈdɛntɪn','shtoo-DENT / shtoo-DEN-tin'],
+     ['Lehrer / Lehrerin','teacher','Std','ˈleːʁɐ / ˈleːʁəʁɪn','LAY-rer / LAY-reh-rin'],
+     ['Arzt / Ärztin','doctor','Std','aʁtst / ˈɛːʁtstɪn','ahrtst / AIRTS-tin'],
+     ['wohnen','to live','Std','ˈvoːnən','VOH-nen']
+   ],
+   phrases:[['Ich bin …','I am …'],['Ich bin Lehrerin.','I am a teacher (female).'],['Wo wohnst du?','Where do you live?'],['Ich wohne in …','I live in …']]},
+  {n:3, title:'Freunde und Co.', seqs:['Was machst du gern?','Hast du Zeit?','Was ist das?'],
+   vocab:[
+     ['gern','gladly','Std','ɡɛʁn','gairn'],
+     ['lesen','to read','Std','ˈleːzn̩','LAY-zen'],
+     ['kochen','to cook','Std','ˈkɔxn̩','KOH-khen'],
+     ['spielen','to play','Std','ˈʃpiːlən','SHPEE-len'],
+     ['die Zeit','time','Std','diː tsaɪ̯t','dee tsite'],
+     ['leider','unfortunately','Std','ˈlaɪ̯dɐ','LAI-der'],
+     ['das Buch','book','Std','das buːx','dahs bookh']
+   ],
+   phrases:[['Was machst du gern?','What do you like to do?'],['Ich lese gern.','I like reading.'],['Ich koche gern.','I like cooking.'],['Hast du Zeit?','Do you have time?'],['Ja, ich habe Zeit.','Yes, I have time.'],['Nein, leider nicht.','No, unfortunately not.'],['Was ist das?','What is that?'],['Das ist ein Buch.','That is a book.']]},
+  {n:4, title:'In der Stadt unterwegs', seqs:['Speisen und Getränke','Angebote in der Stadt','Das gibt es in Deutschland']},
+  {n:5, title:'Einkaufen und Essen', seqs:['Essen und Trinken','Beim Einkaufen','Gemeinsam essen']},
+  {n:6, title:'Mein Alltag', seqs:['Meine tägliche Routine','Ich bin Architekt','Meine Termine']},
+  {n:7, title:'Kommst du mit?', seqs:['Was ist gerade los?','Wir laden euch ein','Danke für die Einladung']},
+  {n:8, title:'Deine Wohnung ist schön', seqs:['Ich zeige dir meine Wohnung','So wohnen wir','Das ist aber teuer!']},
+  {n:9, title:'Das war sehr schön', seqs:['Heute ist – gestern war','Besuch bei Freunden','E-Mails']},
+  {n:10, title:'Kontakte im Alltag', seqs:['Kontakte pflegen','Freunde und Nachbarn','Treffpunkte']},
+  {n:11, title:'Entschuldigen Sie bitte', seqs:['Besuch in Heidelberg','Ich bin leider zu spät','Wie geht das?']},
+  {n:12, title:'Ich bin hier neu', seqs:['Das Praktikum','Neuer Job, neue Stadt','Kim hat viel Arbeit']},
+  {n:13, title:'Familie und Freunde', seqs:['Familie heute','Im Haushalt','Familiengeschichten']},
+  {n:14, title:'Der Sommerjob', seqs:['Einen Sommerjob suchen','Das war ein guter Job','Schule und Ausbildung']},
+  {n:15, title:'Glück gehabt', seqs:['Im Krankenhaus','Ich bin leider krank','Gesund und fit!']},
+  {n:16, title:'Shoppen gehen', seqs:['Im Kaufhaus','Kleidung kaufen','Auf dem Markt']},
+  {n:17, title:'Wir fahren weg', seqs:['Ein Wochenende in …','Reisevorbereitungen','Wie ist das Wetter?']},
+  {n:18, title:'Arbeit und Mobilität', seqs:['Arbeitswelten','Unterwegs in Halle','Leben in Deutschland']}
+];
+
+// Lookup of each written vocabulary word, so a tapped word can show its pronunciation.
+const VOCAB = {};
+LESSONS.forEach(l => (l.vocab || []).forEach(v => {
+  v[0].split(' / ').forEach(part => {
+    const key = part.replace(/^(der|die|das)\s+/i, '').trim().toLowerCase();
+    if (key) VOCAB[key] = v;
+  });
+}));
+
+// Grammar lessons: each rule comes with the reason it works that way.
+const GRAMMAR = [
+  {title:'Possessives: mein and meine', ref:'Not a Deutsch Online entry. The Goethe A1 test description lists possessives only as a list item. The ending rule is general grammar.',
+   rule:'mein, dein, sein, and ihr follow the ein pattern. The ending matches the noun that follows, not the owner.',
+   why:'English uses “my” for every noun. German changes the ending so the possessive agrees with the noun’s gender and number. In the nominative, feminine nouns and all plural nouns take -e, so the word becomes <b>meine</b>. Masculine and neuter nouns take no ending, so the word stays <b>mein</b>.',
+   ex:[['mein Vater','my father (masculine, no ending)'],['meine Mutter','my mother (feminine, -e)'],['mein Kind','my child (neuter, no ending)'],['meine Eltern','my parents (plural, -e)']],
+   mistake:'Don’t say “mein Mutter”. Mutter is feminine, so it needs meine.'},
+  {title:'Gender: der, die, das', ref:'Deutsch Online A1, chapter 2: "Genus" and "Bestimmter Artikel". The -ung and -chen patterns are general grammar.',
+   rule:'Every German noun has a grammatical gender. Learn each noun with its article.',
+   why:'Gender is grammar, not biology, for most nouns. The article controls which endings the words around it take, so you can’t guess the article from the meaning. Patterns help: nouns ending in -ung, -heit, -keit, or -schaft are feminine, and nouns ending in -chen or -lein are neuter.',
+   ex:[['der Vater','the father (masculine)'],['die Mutter','the mother (feminine)'],['das Kind','the child (neuter)'],['die Zeitung','the newspaper (-ung, feminine)'],['das Mädchen','the girl (-chen, neuter)']],
+   mistake:'Learn “die Zeit”, not just “Zeit”, so the gender stays attached to the word.'},
+  {title:'Verbs: the ending follows the subject', ref:'Deutsch Online A1, chapters 1 and 3: "Verb und Personalpronomen". The ending table is general grammar.',
+   rule:'The verb stem stays the same. The ending changes with the subject.',
+   why:'German marks the subject on the verb. Each person has its own ending, so “komme” already tells you the speaker is “I”. The subject pronoun is often optional, which is why “Komme ich?” is a complete question. Learn the full set of endings for each verb.',
+   ex:[['ich komme','I come'],['du kommst','you come (informal)'],['er / sie / es kommt','he / she / it comes'],['wir kommen','we come'],['ihr kommt','you all come (informal)'],['sie / Sie kommen','they come / you (formal)']],
+   mistake:'Don’t use the “ich” ending with “du”. Du needs -st.'},
+  {title:'Word order: the verb sits second', ref:'Deutsch Online A1, chapters 1 and 3: "Position des Verbs im Satz" and "W-Frage- und Aussagesatz".',
+   rule:'In a main clause, the conjugated verb takes the second position. The subject can move.',
+   why:'English builds sentences as subject, verb, object. German holds the verb in second place, so if you start with something else (a time, a place, or an object), the subject moves after the verb. The verb stays in place, and the rest of the sentence adjusts around it.',
+   ex:[['Ich komme aus Berlin.','I come from Berlin.'],['Aus Berlin komme ich.','From Berlin I come.'],['Heute lese ich gern.','Today I like to read.']],
+   mistake:'Don’t put the verb at the end of a main clause. That order belongs in subordinate clauses.'},
+  {title:'du or Sie', ref:'Not a Deutsch Online entry. The usage advice is general knowledge.',
+   rule:'du is informal. Sie is formal, and it is always capitalised, even in the middle of a sentence.',
+   why:'German has two words for “you”, and the choice tells the listener how close you are. Use du with friends, family, children, and peers in casual settings. Use Sie with strangers, officials, and most people at work until they invite you to switch.',
+   ex:[['Woher kommst du?','Where are you from? (to a friend)'],['Woher kommen Sie?','Where are you from? (formal)']],
+   mistake:'Don’t use du with a stranger at an office or a government counter.'},
+  {title:'Accusative: einen and den', ref:'Deutsch Online A1 introduces the accusative in chapter 13, with "Fragewörter im Nominativ, Akkusativ und Dativ". The ein and den rule is general grammar.',
+   rule:'The direct object takes the accusative case. For masculine nouns, der becomes den and ein becomes einen.',
+   why:'English uses “a dog” and “the dog” for both subject and object. German marks the role: the subject takes the nominative, and the direct object takes the accusative. Only masculine articles change. Feminine, neuter, and plural forms look the same in both cases.',
+   ex:[['Das ist ein Hund.','That is a dog. (subject, nominative)'],['Ich habe einen Hund.','I have a dog. (object, accusative)'],['Ich sehe die Frau.','I see the woman. (feminine stays die)']],
+   mistake:'“Ich habe ein Hund” is wrong. The object needs einen.'},
+  {title:'Negation: kein or nicht', ref:'Deutsch Online A1, chapter 2: "Negation mit nicht". Chapter 3: "Negationsartikel", which covers kein.',
+   rule:'kein negates a noun that has an ein-word or no article. nicht negates almost everything else.',
+   why:'English uses “not” and “no” interchangeably, but German keeps them apart. kein is the negative of ein, so it takes the same endings. nicht stands near what it negates, and usually comes at the end of a clause.',
+   ex:[['Ich habe keinen Hund.','I have no dog.'],['Das ist kein Buch.','That is not a book.'],['Ich komme nicht.','I am not coming.']],
+   mistake:'Don’t say “nicht ein”. Use kein.'},
+  {title:'gern: saying you like something', ref:'Deutsch Online A1, chapter 3: "Position von gern / nicht gern".',
+   rule:'Put gern after the verb to say you like doing something.',
+   why:'German expresses liking with an adverb, not a separate verb. gern describes how you do the action, so it follows the verb: “lese gern” means “read gladly”. That is why “I like to read” does not translate word for word.',
+   ex:[['Ich lese gern.','I like reading.'],['Sie kocht gern.','She likes cooking.'],['Spielst du gern?','Do you like to play?']],
+   mistake:'Don’t put gern before the verb, as in “gern lese”.'}
+];
+
+const SOUNDS = [
+  {s:'ä', how:'Like the e in “bed”, with the mouth a little more open.', words:['Käse','Mädchen']},
+  {s:'ö', how:'Like the ur in “fur”, with the lips rounded.', words:['schön','Löffel']},
+  {s:'ü', how:'Like the ee in “see”, with the lips rounded as if saying oo.', words:['Tür','müde']},
+  {s:'ich', how:'A soft hiss after i, e, ä, ö, ü, and most consonants. Tongue high and forward.', words:['ich','Milch']},
+  {s:'ach', how:'After a, o, and u. A throatier sound with the back of the tongue.', words:['Bach','Buch']},
+  {s:'sch', how:'Like sh in “ship”.', words:['Schule','Tisch']},
+  {s:'r', how:'Not the English r. A light sound at the back of the throat.', words:['rot','Bier']},
+  {s:'ei', how:'Like the y in “my”.', words:['nein','Eis']},
+  {s:'eu / äu', how:'Like oy in “boy”.', words:['neun','Häuser']},
+  {s:'au', how:'Like ow in “how”.', words:['Haus','Auto']},
+  {s:'z', how:'Like ts in “cats”.', words:['Zeit','Zucker']},
+  {s:'v', how:'Usually like f.', words:['Vater','Vogel']},
+  {s:'w', how:'Like the English v.', words:['Wasser','Wein']},
+  {s:'j', how:'Like the English y.', words:['Jahr','ja']},
+  {s:'ß', how:'Like ss in “kiss”, after a long vowel.', words:['Straße','groß']}
+];
+
+const LETTERS = [['A','ah'],['B','beh'],['C','tseh'],['D','deh'],['E','eh'],['F','ef'],['G','geh'],['H','ha'],['I','ih'],['J','jot'],['K','kah'],['L','el'],['M','em'],['N','en'],['O','oh'],['P','peh'],['Q','koo'],['R','er'],['S','ess'],['T','teh'],['U','oo'],['V','fau'],['W','veh'],['X','iks'],['Y','üpsilon'],['Z','tset']];
+const RHYMES = ['Backe, backe Kuchen','Hänschen klein','Ein Vogel wollte Hochzeit machen','Eins, zwei, Polizei'];
+
+// Group test 1 covers lessons 1 to 3. Answers are checked only on submit.
+const TEST1 = {
+  title: 'Group test 1: lessons 1 to 3',
+  parts: {
+    reading: [
+      {q:'Ich komme aus Österreich.', opts:['I come from Austria','I live in Austria','I speak Austrian'], a:0},
+      {q:'Hast du heute Zeit?', opts:['Do you have time today?','Do you like today?','Are you tired today?'], a:0},
+      {q:'Ich lese gern.', opts:['I like reading','I like eating','I read a letter'], a:0}
+    ],
+    listening: [
+      {say:'Woher kommst du?', opts:['Where are you from?','What is your name?','How are you?'], a:0},
+      {say:'Das ist ein Buch.', opts:['That is a bus','That is a book','This is my book'], a:1}
+    ],
+    writing: [
+      {q:'Ich ___ Anna. (my name is)', a:'heiße'},
+      {q:'Ich ___ aus Berlin. (I come from)', a:'komme'},
+      {q:'Ich ___ Deutsch. (I speak)', a:'spreche'}
+    ],
+    speaking: ['Ich heiße …', 'Ich komme aus …', 'Ich spreche Deutsch.']
+  }
+};
+
+let view = 'path', lessonN = 1, blockN = 1, lastReport = null;
+let voices = [];
+
+function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (e) {} fillVoices(); }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+function germanVoices() { return voices.filter(v => /^de/i.test(v.lang)); }
+function pickVoice() {
+  const list = germanVoices();
+  return list.find(v => v.name === P.voice) || list[0] || null;
+}
+
+function speak(text, slow) {
+  if (!('speechSynthesis' in window)) { toast('Audio playback is not available in this browser.'); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    const v = pickVoice();
+    if (v) u.voice = v;
+    u.rate = slow ? Math.min(P.rate, 0.6) : P.rate;
+    speechSynthesis.speak(u);
+    if (!v && germanVoices().length === 0) toast('No German voice is installed on this device. Install one in your system speech settings.');
+    else toast('');
+  } catch (e) { toast('Audio playback was blocked.'); }
+}
+
+// Sing along: speaks the text and highlights each word as it is said.
+// Uses the browser's word-boundary events; if the browser sends none, it paces the highlight by timer.
+function singAlong(text, rootId) {
+  if (!('speechSynthesis' in window)) { toast('Audio playback is not available in this browser.'); return; }
+  const root = rootId ? document.getElementById(rootId) : null;
+  const spans = root ? [...root.querySelectorAll('.w')] : [];
+  const re = /[\p{L}]+(?:[’'-][\p{L}]+)*/gu;
+  const offs = []; let m;
+  while ((m = re.exec(text))) offs.push(m.index);
+  const hi = i => { spans.forEach(s => s.classList.remove('on')); if (spans[i]) spans[i].classList.add('on'); };
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    const v = pickVoice();
+    if (v) u.voice = v;
+    u.rate = Math.min(P.rate, 0.8);
+    let heard = false;
+    u.onboundary = e => {
+      if (e.name && e.name !== 'word') return;
+      heard = true;
+      let idx = -1;
+      offs.forEach((o, i) => { if (o <= e.charIndex) idx = i; });
+      hi(idx);
+    };
+    u.onend = () => spans.forEach(s => s.classList.remove('on'));
+    speechSynthesis.speak(u);
+    let k = 0;
+    const per = 420 / u.rate;
+    const t = setInterval(() => {
+      if (heard || k >= spans.length) { clearInterval(t); spans.forEach(s => s.classList.remove('on')); return; }
+      hi(k++);
+    }, per);
+    toast('');
+  } catch (e) { toast('Audio playback was blocked.'); }
+}
+
+// Speaking practice: listens through the browser's speech recognition and scores the words.
+// Works in Chrome on Android, on a page served over https. The preview here cannot use the microphone.
+function tokens(s) { return (s.toLowerCase().replace(/ß/g, 'ss').match(/[\p{L}]+/gu) || []); }
+function bestScore(target, alts) {
+  const t = tokens(target);
+  let best = { score: 0, said: '' };
+  alts.forEach(a => {
+    const s = tokens(a);
+    const hits = t.filter(w => s.includes(w)).length;
+    const sc = Math.round(100 * hits / t.length);
+    if (sc > best.score) best = { score: sc, said: a };
+  });
+  return best;
+}
+function sayIt(target) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { toast('Speaking practice needs Chrome on Android, on a page served over https. It is not available in this preview.'); return; }
+  let rec;
+  try { rec = new R(); } catch (e) { toast('Speech recognition could not start.'); return; }
+  rec.lang = 'de-DE';
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+  toast('Listening. Say the phrase now.');
+  rec.onresult = ev => {
+    const alts = [...ev.results[0]].map(a => a.transcript);
+    const best = bestScore(target, alts);
+    P.speak[target] = Math.max(best.score, P.speak[target] || 0);
+    save();
+    toast(`You said “${alts[0]}”. Match: ${best.score}%. Best so far: ${P.speak[target]}%.`);
+    render();
+  };
+  rec.onerror = e => toast(`Could not hear that (${e.error}). Check microphone permission and try again.`);
+  try { rec.start(); } catch (e) { toast('Microphone access was blocked.'); }
+}
+
+// Tapping a word: speaks it and opens its pronunciation.
+function openWord(word) {
+  const v = VOCAB[word.toLowerCase()];
+  const box = $('#pop');
+  box.innerHTML = `
+    <h2>${esc(word)}</h2>
+    ${v
+      ? `<p class="ipa big">[${esc(v[3])}]</p><p><b>${esc(v[4])}</b></p><p class="note">${esc(v[1])} · ${TAG(v[2])}</p>`
+      : `<p class="note">Pronunciation not added for this word yet.</p>`}
+    <p>
+      <button class="btn" data-act="say" data-text="${esc(word)}">Listen</button>
+      <button class="btn ghost" data-act="say" data-slow="1" data-text="${esc(word)}">Slow</button>
+      <button class="btn ghost" data-act="closepop">Close</button>
+    </p>`;
+  box.hidden = false;
+}
+
+function voiceCard() {
+  return `
+  <section class="card"><h2>Voice and speed</h2>
+    <p><label>Voice <select id="voice"></select></label>
+      <button class="btn ghost" data-act="rate" data-r="0.6">Slow</button>
+      <button class="btn ghost" data-act="rate" data-r="0.8">Medium</button>
+      <button class="btn ghost" data-act="rate" data-r="0.95">Normal</button>
+      <span class="note">Current: ${P.rate === 0.6 ? 'slow' : P.rate === 0.8 ? 'medium' : 'normal'}</span></p>
+    <p class="note">Tap any German word to hear it and see its pronunciation. Voices come from your device, and Austrian and Swiss voices are rarely installed, so AT and CH entries play in German.</p>
+  </section>`;
+}
+
+function fillVoices() {
+  const sel = document.getElementById('voice');
+  if (!sel) return;
+  const list = germanVoices();
+  sel.innerHTML = list.length
+    ? list.map(v => `<option value="${esc(v.name)}"${v.name === P.voice ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')
+    : '<option>No German voice found</option>';
+}
+
+function pathView() {
+  const doneN = LESSONS.filter(l => P.done[l.n]).length;
+  return `
+  ${voiceCard()}
+  <section class="card"><h2>Learning path</h2>
+    <p>Work through the levels in order: lessons, grammar, then the group tests. Progress is saved in this browser.</p>
+    <div class="grid">${LEVELS.map(lv => `<div class="card ${lv.open ? '' : 'locked'}" style="margin:0;box-shadow:4px 4px 0 var(--timber-2)"><h2 style="font-size:26px">${lv.id}</h2><p><b>${lv.name}</b></p><p class="note">${lv.status}</p></div>`).join('')}</div>
+  </section>
+  <section class="card"><h2>A1 blocks</h2>
+    <p class="note">${doneN} of ${LESSONS.length} lessons marked done.</p>
+    ${BLOCKS.map(b => `<div class="lesson-row"><span><b>${esc(b.label)}</b><span class="note"> · ${esc(b.test)}</span></span><button class="btn" data-act="block" data-b="${b.n}">Open block</button></div>`).join('')}
+  </section>
+  <section class="card"><h2>Street section</h2>
+    <p class="note">Not written yet. Slang entries are added only once each one has a dated, reputable source.</p>
+  </section>
+  <p class="note">Tags: DE German (Germany), AT Austrian, CH Swiss, Std standard German used across the region.</p>`;
+}
+
+function blockView(b) {
+  const blk = BLOCKS.find(x => x.n === b) || BLOCKS[0];
+  const list = LESSONS.filter(l => l.n >= blk.from && l.n <= blk.to);
+  return `
+  <section class="card"><h2>${esc(blk.label)}</h2>
+    <p class="note">${esc(blk.test)}.</p>
+    ${list.map(l => `<div class="lesson-row"><span><b>${l.n}.</b> ${esc(l.title)}${P.done[l.n] ? '<span class="status done">done</span>' : ''}${l.vocab ? '' : '<span class="status">not written yet</span>'}</span>${l.vocab ? `<button class="btn ghost" data-act="open" data-n="${l.n}">Open</button>` : ''}</div>`).join('')}
+    <p><button class="btn ghost" data-act="nav" data-view="path">← Back to the path</button></p>
+  </section>`;
+}
+
+function lessonView(n) {
+  const l = LESSONS.find(x => x.n === n);
+  if (!l || !l.vocab) return `<section class="card"><h2>Lesson ${n}</h2><p>This lesson is not written yet.</p><p><button class="btn ghost" data-act="go" data-n="${n - 1}">← Previous</button></p></section>`;
+  return `
+  <section class="card"><h2>Lesson ${l.n}: ${esc(l.title)}</h2>
+    <p class="note">Sequences: ${l.seqs.map(esc).join(' · ')}</p>
+    <h3>Vocabulary</h3>
+    <table class="vocab">${l.vocab.map(([de, en, t, ipa, resp]) => `<tr><td><b>${W(de)}</b>${TAG(t)}<span class="ipa">[${esc(ipa)}] · ${esc(resp)}</span></td><td>${esc(en)}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost" data-act="say" data-text="${esc(de)}">Listen</button> <button class="btn ghost" data-act="say" data-slow="1" data-text="${esc(de)}">Slow</button></td></tr>`).join('')}</table>
+    <h3>Phrases</h3>
+    ${l.phrases.map(([de, en], i) => `
+      <div class="phrase" id="ph${l.n}-${i}">
+        <p><b>${W(de)}</b> <span class="note">${esc(en)}</span></p>
+        <p class="tools">
+          <button class="btn ghost" data-act="say" data-text="${esc(de)}">Listen</button>
+          <button class="btn ghost" data-act="say" data-slow="1" data-text="${esc(de)}">Slow</button>
+          <button class="btn alt" data-act="sing" data-root="ph${l.n}-${i}" data-text="${esc(de)}">Sing along</button>
+          <button class="btn" data-act="sayit" data-text="${esc(de)}">Say it</button>
+          <span class="note">Best: ${P.speak[de] || 0}%</span>
+        </p>
+      </div>`).join('')}
+    <p class="note">Say each phrase aloud before you move on. German words usually stress the first syllable. The IPA in square brackets is standard German; the respelling is a rough guide.</p>
+    <p>
+      <button class="btn alt" data-act="done" data-n="${l.n}">${P.done[l.n] ? 'Marked done (undo)' : 'Mark lesson done'}</button>
+      ${l.n > 1 ? `<button class="btn ghost" data-act="go" data-n="${l.n - 1}">← Previous</button>` : ''}
+      ${l.n < LESSONS.length ? `<button class="btn ghost" data-act="go" data-n="${l.n + 1}">Next →</button>` : ''}
+    </p>
+  </section>`;
+}
+
+function grammarView() {
+  return `
+  ${voiceCard()}
+  <section class="card"><h2>Grammar</h2>
+    <p class="note">Each rule comes with the reason it works. Tap any German word to hear it.</p>
+    ${GRAMMAR.map(g => `
+      <div class="gram">
+        <h3>${esc(g.title)}</h3>
+        <p><b>Rule:</b> ${W(g.rule)}</p>
+        <div class="why"><b>Why:</b> ${g.why}</div>
+        ${g.ex.map(([de, en]) => `<p class="ex"><span class="w" role="button" tabindex="0" data-act="pop" data-text="${esc(de.replace(/[^\p{L}\s’'-]/gu, ' '))}">${W(de)}</span> <span class="en">${esc(en)}</span></p>`).join('')}
+        <p class="note">Source: ${esc(g.ref)}</p>
+        <p class="note">Common mistake: ${W(g.mistake)}</p>
+      </div>`).join('')}
+  </section>`;
+}
+
+function soundsView() {
+  return `
+  ${voiceCard()}
+  <section class="card"><h2>Sounds</h2>
+    <p class="note">Listen to each sound in a word, then repeat it aloud. Start with Slow.</p>
+    ${SOUNDS.map(x => `<div class="sound"><span class="glyph">${esc(x.s)}</span><p class="how">${esc(x.how)}</p><span>${x.words.map(w => `<button class="btn ghost" data-act="say" data-text="${esc(w)}">${esc(w)}</button> <button class="btn ghost" data-act="say" data-slow="1" data-text="${esc(w)}">Slow</button>`).join(' ')}</span></div>`).join('')}
+  </section>`;
+}
+
+function testView() {
+  if (lastReport) return reportView(lastReport);
+  const T = TEST1;
+  const reading = T.parts.reading.map((it, i) => `<div class="opt"><p><b>${W(it.q)}</b></p>${it.opts.map((o, j) => `<label><input type="radio" name="r${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div>`).join('');
+  const listening = T.parts.listening.map((it, i) => `<div class="opt"><p><button class="btn alt" data-act="say" data-text="${esc(it.say)}">▶ Play</button></p>${it.opts.map((o, j) => `<label><input type="radio" name="l${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div>`).join('');
+  const writing = T.parts.writing.map((it, i) => `<p><label>${esc(it.q)}<br><input type="text" id="w${i}" autocomplete="off"></label></p>`).join('');
+  const speaking = T.parts.speaking.map((p, i) => `<p><b>${W(p)}</b> <button class="btn ghost" data-act="say" data-text="${esc(p)}">Listen</button><br><label><input type="checkbox" id="s${i}"> I said it aloud and it sounded natural</label></p>`).join('');
+  return `
+  <section class="card"><h2>${esc(T.title)}</h2>
+    <p class="note">Pass mark: 70% per part. This is a provisional mark until it is checked against the official guidelines. Speaking here is self-checked. Use Say it in the lessons for scored speaking practice.</p>
+    <h3>Reading</h3>${reading}
+    <h3>Listening</h3>${listening}
+    <h3>Writing</h3>${writing}
+    <h3>Speaking</h3>${speaking}
+    <p><button class="btn" data-act="submitTest">Submit test</button></p>
+  </section>`;
+}
+
+function grade() {
+  const T = TEST1, res = {}, miss = [];
+  const mc = (prefix, items, label, key) => {
+    let c = 0;
+    items.forEach((it, i) => {
+      const el = document.querySelector(`input[name="${prefix}${i}"]:checked`);
+      if (el && Number(el.value) === it.a) c++;
+      else miss.push(`${label}: “${key(it)}” means “${it.opts[it.a]}”.`);
+    });
+    return Math.round(100 * c / items.length);
+  };
+  res.reading = mc('r', T.parts.reading, 'Reading', it => it.q);
+  res.listening = mc('l', T.parts.listening, 'Listening', it => it.say);
+  let w = 0;
+  T.parts.writing.forEach((it, i) => {
+    const v = norm(document.getElementById('w' + i).value || '');
+    if (v === norm(it.a)) w++;
+    else miss.push(`Writing: “${it.q}” needs “${it.a}”.`);
+  });
+  res.writing = Math.round(100 * w / T.parts.writing.length);
+  let s = 0;
+  T.parts.speaking.forEach((p, i) => { if (document.getElementById('s' + i).checked) s++; });
+  res.speaking = Math.round(100 * s / T.parts.speaking.length);
+  const passed = ['reading', 'listening', 'writing', 'speaking'].every(k => res[k] >= 70);
+  const date = new Date().toISOString().slice(0, 10);
+  P.tests.g1 = { res, passed, date };
+  save();
+  return { res, passed, miss };
+}
+
+function reportView(r) {
+  const parts = ['reading', 'listening', 'writing', 'speaking'];
+  return `
+  <section class="card"><h2>Test result</h2>
+    <ul class="checklist">${parts.map(p => `<li>${r.res[p] >= 70 ? '☑' : '☐'} ${cap(p)}: <span class="score">${r.res[p]}%</span></li>`).join('')}</ul>
+    <p>${r.passed ? 'Every part reached the pass mark. Your profile is updated.' : 'Not every part reached the pass mark yet. Review the misses below, then retake the test.'}</p>
+    ${r.miss.length ? `<h3>To review</h3><ul>${r.miss.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+    <p><button class="btn" data-act="retake">Retake test</button> <button class="btn ghost" data-act="nav" data-view="profile">View profile</button></p>
+  </section>`;
+}
+
+function profileView() {
+  const t = P.tests.g1;
+  const parts = ['reading', 'listening', 'writing', 'speaking'];
+  const cando = {
+    reading: 'I can understand short notes, signs, and simple adverts.',
+    listening: 'I can follow short everyday conversations and announcements.',
+    writing: 'I can fill in a simple form and write a short personal text.',
+    speaking: 'I can introduce myself and ask a simple question.'
+  };
+  const doneN = LESSONS.filter(l => P.done[l.n]).length;
+  const best = Object.keys(P.speak).length;
+  return `
+  <section class="card"><h2>Your profile</h2>
+    <p><b>A1, Beginner.</b> Lessons done: ${doneN} of ${LESSONS.length}. Phrases scored in speaking practice: ${best}. ${t ? `Group test 1 taken on ${t.date}.` : 'Group test 1 not taken yet.'}</p>
+    <h3>Can-do checklist</h3>
+    <ul class="checklist">${parts.map(p => { const ok = t && t.res && t.res[p] >= 70; return `<li>${ok ? '☑' : '☐'} <b>${cap(p)}</b>: ${cando[p]} ${t && t.res ? `<span class="note">(${t.res[p]}% on group test 1)</span>` : ''}</li>`; }).join('')}</ul>
+    <p class="note">A1 is complete when the full A1 test is passed. That test becomes available once all 18 lessons are written.</p>
+    <h3>Move progress to another browser</h3>
+    <p class="note">Copy the text below and paste it into the Load box in the other browser.</p>
+    <textarea id="exp" readonly>${esc(JSON.stringify(P))}</textarea>
+    <p><button class="btn alt" data-act="copyExport">Copy</button></p>
+    <textarea id="imp" placeholder="Paste exported text here"></textarea>
+    <p><button class="btn" data-act="importData">Load</button></p>
+  </section>`;
+}
+
+function alphabetView() {
+  return `
+  ${voiceCard()}
+  <section class="card"><h2>Alphabet</h2>
+    <p class="note">Tap a letter to hear its German name. Letters marked in the lesson map sound different from English.</p>
+    <div class="grid">${LETTERS.map(([L, n]) => `<button class="btn ghost" data-act="say" data-text="${esc(n)}">${L} <span class="note">${esc(n)}</span></button>`).join('')}</div>
+  </section>
+  <section class="card"><h2>Nursery rhymes</h2>
+    <p class="note">The lyrics are not included here. Find the text in a public-domain songbook, then read it aloud with the slow option.</p>
+    <ul>${RHYMES.map(r => `<li>${W(r)}</li>`).join('')}</ul>
+  </section>`;
+}
+
+function render() {
+  document.body.dataset.region = P.region || 'de';
+  document.querySelectorAll('#nav [data-act="nav"]').forEach(b => {
+    if (b.dataset.view === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('[data-act="region"]').forEach(b => {
+    if (b.dataset.r === (P.region || 'de')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  const app = $('#app');
+  if (view === 'path') app.innerHTML = pathView();
+  else if (view === 'block') app.innerHTML = blockView(blockN);
+  else if (view === 'lesson') app.innerHTML = lessonView(lessonN);
+  else if (view === 'grammar') app.innerHTML = grammarView();
+  else if (view === 'sounds') app.innerHTML = soundsView();
+  else if (view === 'test') app.innerHTML = testView();
+  else if (view === 'alphabet') app.innerHTML = alphabetView();
+  else if (view === 'profile') app.innerHTML = profileView();
+  fillVoices();
+}
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'voice') { P.voice = e.target.value; save(); }
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('w')) {
+    e.preventDefault();
+    speak(e.target.dataset.text, false);
+    openWord(e.target.dataset.text);
+  }
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'pop') { speak(b.dataset.text, false); openWord(b.dataset.text); return; }
+  if (a === 'closepop') { $('#pop').hidden = true; return; }
+  if (a === 'say') { speak(b.dataset.text, b.dataset.slow === '1'); return; }
+  if (a === 'sing') { singAlong(b.dataset.text, b.dataset.root); return; }
+  if (a === 'sayit') { sayIt(b.dataset.text); return; }
+  if (a === 'nav') { view = b.dataset.view; toast(''); }
+  else if (a === 'block') { blockN = Number(b.dataset.b); view = 'block'; toast(''); }
+  else if (a === 'region') { P.region = b.dataset.r; save(); }
+  else if (a === 'rate') { P.rate = Number(b.dataset.r); save(); }
+  else if (a === 'open' || a === 'go') { lessonN = Number(b.dataset.n); view = 'lesson'; toast(''); }
+  else if (a === 'done') {
+    const n = Number(b.dataset.n);
+    if (P.done[n]) delete P.done[n]; else P.done[n] = true;
+    save();
+  }
+  else if (a === 'submitTest') { lastReport = grade(); toast(''); }
+  else if (a === 'retake') { lastReport = null; view = 'test'; }
+  else if (a === 'copyExport') {
+    const txt = JSON.stringify(P);
+    try {
+      navigator.clipboard.writeText(txt).then(() => toast('Copied.'), () => toast('Copy was blocked. Select the text and copy it by hand.'));
+    } catch (err) { toast('Copy was blocked. Select the text and copy it by hand.'); }
+    return;
+  }
+  else if (a === 'importData') {
+    try {
+      const o = JSON.parse($('#imp').value);
+      P = { done: o.done || {}, tests: o.tests || {}, self: o.self || {}, speak: o.speak || {}, region: o.region || 'de', voice: o.voice || '', rate: o.rate || 0.95 };
+      save();
+      toast('Progress loaded.');
+    } catch (err) { toast('That text is not a valid export.'); return; }
+  }
+  render();
+});
+
+render();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
